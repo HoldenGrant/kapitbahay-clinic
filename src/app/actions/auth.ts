@@ -9,10 +9,24 @@ import { clientIp, isServiceError, loginGuard, passwordChangeGuard, TOO_MANY } f
 import { adminClient, isConfigured, userClient } from "@/lib/supabase";
 import { checkNewPassword, email, InputError, MAX_PASSWORD_INPUT, passwordChange } from "@/lib/validate";
 
+const CAPTCHA_MISSING = "Please complete the check below, then try again.";
+const CAPTCHA_FAILED = "The check could not be verified. Please try again.";
+
+/** The Turnstile token from the form. When the site key is set, a missing one is refused (not a password guess). */
+function captchaToken(form: FormData): string | undefined {
+  const token = form.get("cf-turnstile-response");
+  const value = typeof token === "string" && token ? token : undefined;
+  if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !value) throw new InputError(CAPTCHA_MISSING);
+  return value;
+}
+
+const isCaptchaError = (e: { code?: string; message?: string }) => e.code === "captcha_failed" || /captcha/i.test(e.message ?? "");
+
 export async function signIn(_: ActionState, form: FormData): Promise<ActionState> {
   const result = await run(async () => {
     if (!isConfigured()) throw new InputError("Sign-in is not configured yet.");
     const address = email(form);
+    const token = captchaToken(form);
     const ip = clientIp(await headers());
     // Check and reserve an attempt before the slow call below, so parallel requests are counted.
     // The same answer whether or not the account exists.
@@ -22,12 +36,16 @@ export async function signIn(_: ActionState, form: FormData): Promise<ActionStat
     if (password.length > MAX_PASSWORD_INPUT) throw wrong; // keeps its reservation
     let error;
     try {
-      ({ error } = await (await userClient()).auth.signInWithPassword({ email: address, password }));
+      ({ error } = await (await userClient()).auth.signInWithPassword({ email: address, password, options: { captchaToken: token } }));
     } catch (e) {
       loginGuard.serviceError(address, ip);
       throw e;
     }
     if (error) {
+      if (isCaptchaError(error)) {
+        loginGuard.serviceError(address, ip); // not a password guess
+        throw new InputError(CAPTCHA_FAILED);
+      }
       // An outage is not a wrong password: give the attempt back.
       if (isServiceError(error)) {
         loginGuard.serviceError(address, ip);
@@ -105,6 +123,7 @@ export async function changeOwnPassword(_: ActionState, form: FormData): Promise
   const viewer = await requireRole("patient", "staff", "doctor");
   return run(async () => {
     const { current, next } = passwordChange(form);
+    const token = captchaToken(form);
     const who = `pw:${viewer.id}`;
     const ip = clientIp(await headers());
     if (!passwordChangeGuard.tryReserve(who, ip)) throw new InputError(TOO_MANY);
@@ -115,7 +134,7 @@ export async function changeOwnPassword(_: ActionState, form: FormData): Promise
     });
     let wrong;
     try {
-      ({ error: wrong } = await checker.auth.signInWithPassword({ email: viewer.email, password: current }));
+      ({ error: wrong } = await checker.auth.signInWithPassword({ email: viewer.email, password: current, options: { captchaToken: token } }));
     } catch (e) {
       passwordChangeGuard.serviceError(who, ip);
       throw e;
@@ -123,6 +142,10 @@ export async function changeOwnPassword(_: ActionState, form: FormData): Promise
       await checker.auth.signOut({ scope: "local" }).catch(() => {}); // do not leave a live session or refresh token behind
     }
     if (wrong) {
+      if (isCaptchaError(wrong)) {
+        passwordChangeGuard.serviceError(who, ip); // not a password guess
+        throw new InputError(CAPTCHA_FAILED);
+      }
       if (isServiceError(wrong)) {
         passwordChangeGuard.serviceError(who, ip);
         throw new InputError("Your password could not be checked right now. Please try again shortly.");

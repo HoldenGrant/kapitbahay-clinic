@@ -38,23 +38,49 @@ test("production headers", async () => {
   for (const f of ["camera=()", "microphone=()", "geolocation=()", "payment=()"]) assert.ok(pp.includes(f), f);
 });
 
-test("every path gets exactly one of the static CSP or the proxy's nonce CSP", async () => {
+test("every path gets exactly one of the static CSPs or the proxy's nonce CSP", async () => {
   const { entries } = await load("production");
   const { AUTHENTICATED_PREFIXES } = await import("../src/lib/csp.mjs");
-  const staticEntry = entries.find((e) => e.headers.some((x) => x.key === "Content-Security-Policy"));
-  const staticRe = new RegExp(`^${staticEntry.source}$`, "i") // Next matches sources case-insensitively;
+  const cspEntries = entries.filter((e) => e.headers.some((x) => x.key === "Content-Security-Policy"));
+  assert.equal(cspEntries.length, 2); // public, and login with Turnstile
+  const rules = cspEntries.map((e) => ({
+    re: new RegExp(`^${e.source}$`, "i"), // Next matches sources case-insensitively
+    csp: header(e.headers, "Content-Security-Policy"),
+  }));
   // src/proxy.ts hands the nonce policy to a path when its first segment is a signed-in prefix.
   const nonce = (path) => AUTHENTICATED_PREFIXES.includes(path.split("/")[1].toLowerCase());
   const expected = {
-    "/": "static", "/about": "static", "/photo-credits": "static", "/login": "static", "/nope": "static",
+    "/": "static", "/about": "static", "/photo-credits": "static", "/services": "static", "/login": "static", "/nope": "static",
+    "/Login": "static", "/login/x": "static", "/loginx": "static",
     "/portalx": "static", "/staffing": "static", "/accounts": "static", "/filesystem": "static",
     "/portal": "nonce", "/Portal": "nonce", "/PORTAL/x": "nonce", "/ACCOUNT/password": "nonce", "/Files/lab/1": "nonce", "/Portalx": "static", "/portal/x": "nonce", "/staff": "nonce", "/prescriptions/1": "nonce",
     "/account/password": "nonce", "/files/lab/1": "nonce", "/change-password": "nonce",
   };
   for (const [path, want] of Object.entries(expected)) {
-    const applies = [staticRe.test(path) && "static", nonce(path) && "nonce"].filter(Boolean);
+    const hits = rules.filter((r) => r.re.test(path));
+    const applies = [...hits.map(() => "static"), nonce(path) && "nonce"].filter(Boolean);
     assert.deepEqual(applies, [want], path);
+    // Cloudflare is allowed on the login page only.
+    const turnstile = hits.some((r) => r.csp.includes("challenges.cloudflare.com"));
+    assert.equal(turnstile, ["/login", "/Login", "/login/x"].includes(path), path);
   }
+});
+
+test("Turnstile is allowed only where it is needed", async () => {
+  const { buildCsp, TURNSTILE_AUTHENTICATED_PATH } = await import("../src/lib/csp.mjs");
+  const dir = (csp, name) => csp.split("; ").find((d) => d.startsWith(name));
+  const login = buildCsp({ isDev: false, turnstile: true });
+  for (const d of ["script-src", "frame-src", "connect-src"]) assert.ok(dir(login, d).includes("https://challenges.cloudflare.com"), d);
+  const plain = buildCsp({ isDev: false });
+  assert.ok(!plain.includes("challenges.cloudflare.com") && !plain.includes("frame-src"));
+  const signed = buildCsp({ isDev: false, nonce: "abc", turnstile: true });
+  assert.ok(dir(signed, "frame-src").includes("challenges.cloudflare.com") && dir(signed, "connect-src").includes("challenges.cloudflare.com"));
+  assert.ok(!dir(signed, "script-src").includes("unsafe-inline"));
+  assert.ok(!buildCsp({ isDev: false, nonce: "abc" }).includes("challenges.cloudflare.com"));
+  assert.equal(TURNSTILE_AUTHENTICATED_PATH, "/account/password");
+  // The proxy turns it on for that one path only.
+  const code = (await import("node:fs")).readFileSync(new URL("../src/proxy.ts", import.meta.url), "utf8");
+  assert.ok(/turnstile,\s*nonce/.test(code) && code.includes("=== TURNSTILE_AUTHENTICATED_PATH"));
 });
 
 test("development allows eval, has no HSTS", async () => {

@@ -69,7 +69,13 @@ Names only. Never put values in docs, chat or git.
 | `SEED_PASSWORD` | seed | optional shared demo password, 12+ characters |
 | `TRUSTED_IP_HEADER` | app | optional, production: header your host sets with the real client address (see Rate limiting) |
 
-None of them start with `NEXT_PUBLIC_`, so none reach the browser. `.env.local` is git-ignored.
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | browser | Cloudflare Turnstile site key (public by design, not a secret). Unset means no check is shown |
+
+Everything except `NEXT_PUBLIC_TURNSTILE_SITE_KEY` stays on the server. `.env.local` is git-ignored. On Netlify set `TRUSTED_IP_HEADER` to `x-nf-client-connection-ip`.
+
+### CAPTCHA
+
+Supabase has "Enable Captcha protection" on (Authentication > Attack Protection, provider Cloudflare Turnstile; the secret key lives only in Supabase). It then refuses every `signInWithPassword` without a valid `captchaToken`. The widget (`src/components/Turnstile.tsx`) appears only on `/login` and `/account/password`, the two places that check a password; the server actions `signIn` and `changeOwnPassword` pass the `cf-turnstile-response` field on as `captchaToken`. A missing token is refused before the rate limit is charged. A token works once, so the widget resets after every server answer. The Turnstile widget must list the hostnames of the site (the Netlify domain) and `localhost`. Add `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in Netlify too: it is inlined at build time, so redeploy after changing it. The CSP allows `challenges.cloudflare.com` only on those two pages.
 
 ## Request flow
 

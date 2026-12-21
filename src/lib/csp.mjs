@@ -5,24 +5,34 @@
 export const AUTHENTICATED_PREFIXES = ["portal", "staff", "prescriptions", "change-password", "files", "account"];
 
 /** next.config `source` for the pages that keep the static CSP: everything except the signed-in routes (whole segments only). */
-export const PUBLIC_SOURCE = `/((?!(?:${AUTHENTICATED_PREFIXES.join("|")})(?:/|$)).*)`;
+export const PUBLIC_SOURCE = `/((?!(?:${[...AUTHENTICATED_PREFIXES, "login"].join("|")})(?:/|$)).*)`;
+
+/** next.config `source` for the login page, the only static page that loads Cloudflare Turnstile (own policy, so one header only). */
+export const LOGIN_SOURCE = "/(login(?:/.*)?)";
+
+/** The one signed-in page that loads Turnstile (the password change asks for the current password again). */
+export const TURNSTILE_AUTHENTICATED_PATH = "/account/password";
+
+const TURNSTILE = "https://challenges.cloudflare.com";
 
 /**
- * @param {{ isDev: boolean, nonce?: string }} options
+ * @param {{ isDev: boolean, nonce?: string, turnstile?: boolean }} options
+ * turnstile: also allow Cloudflare's challenge (script, frame, connect) for the pages that show it.
  * With a nonce: no 'unsafe-inline' for scripts (the nonce plus 'strict-dynamic' decide what runs).
  * Without: the static public pages, which cannot carry a nonce, keep 'unsafe-inline'.
  */
-export function buildCsp({ isDev, nonce }) {
+export function buildCsp({ isDev, nonce, turnstile = false }) {
   const script = nonce
-    ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
-    : "script-src 'self' 'unsafe-inline'";
+    ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'` // host sources are ignored here; the script is added by trusted code
+    : `script-src 'self' 'unsafe-inline'${turnstile ? ` ${TURNSTILE}` : ""}`;
   return [
     "default-src 'self'",
     script + (isDev ? " 'unsafe-eval'" : ""), // React's dev tooling only; never in production
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data:",
     "font-src 'self'",
-    "connect-src 'self'",
+    turnstile ? `connect-src 'self' ${TURNSTILE}` : "connect-src 'self'",
+    ...(turnstile ? [`frame-src ${TURNSTILE}`] : []),
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

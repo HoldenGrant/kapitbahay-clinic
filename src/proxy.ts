@@ -4,15 +4,16 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { cookieOptions } from "@/lib/cookie-options";
-import { AUTHENTICATED_PREFIXES, buildCsp } from "@/lib/csp.mjs";
+import { AUTHENTICATED_PREFIXES, buildCsp, TURNSTILE_AUTHENTICATED_PATH } from "@/lib/csp.mjs";
 
 export async function proxy(request: NextRequest) {
   // Signed-in routes get a nonce. /login only has its session refreshed; it keeps the static CSP from
   // next.config.ts on purpose (it is a public page, even though it renders per request).
   const first = request.nextUrl.pathname.split("/")[1];
   const wantsNonce = AUTHENTICATED_PREFIXES.includes(first.toLowerCase());
+  const turnstile = request.nextUrl.pathname.toLowerCase().replace(/\/+$/, "") === TURNSTILE_AUTHENTICATED_PATH;
   const csp = wantsNonce
-    ? buildCsp({ isDev: process.env.NODE_ENV === "development", nonce: Buffer.from(crypto.randomUUID()).toString("base64") })
+    ? buildCsp({ isDev: process.env.NODE_ENV === "development", turnstile, nonce: Buffer.from(crypto.randomUUID()).toString("base64") })
     : null;
 
   const requestHeaders = new Headers(request.headers);

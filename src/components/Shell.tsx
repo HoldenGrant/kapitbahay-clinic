@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { signOut } from "@/app/actions/auth";
 import type { Role } from "@/lib/auth";
 import { AppNav } from "./AppNav";
 import { Logo } from "./Logo";
+import { UserMenu } from "./UserMenu";
 
 const LINKS = {
   patient: [
@@ -43,13 +43,7 @@ export function Shell({ viewer, title, children }: {
         <header>
           <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5">
             <Logo onDark />
-            <form action={signOut} className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span>
-                {viewer.name} <span className="badge">{viewer.role}</span>
-              </span>
-              <Link href="/account/password" className="btn btn-quiet">Change password</Link>
-              <button className="btn btn-quiet">Sign out</button>
-            </form>
+            <UserMenu name={viewer.name} role={viewer.role} signOut={signOut} />
           </div>
         </header>
         <AppNav links={LINKS[viewer.role === "patient" ? "patient" : "clinic"]} />

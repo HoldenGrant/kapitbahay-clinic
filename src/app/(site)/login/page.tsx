@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { signIn } from "@/app/actions/auth";
 import { ActionForm } from "@/components/ActionForm";
 import { Photo } from "@/components/site/blocks";
+import { Turnstile } from "@/components/Turnstile";
 import { Field } from "@/components/ui";
 import { getViewer, homeFor } from "@/lib/auth";
 import { isConfigured } from "@/lib/supabase";
@@ -32,6 +33,7 @@ export default async function Login() {
           <ActionForm action={signIn} className="flex max-w-md flex-col gap-4 border-y-[1.5px] border-[var(--s-ink)] py-6">
             <Field label="Email" name="email" type="email" autoComplete="username" />
             <Field label="Password" name="password" type="password" autoComplete="current-password" />
+            <Turnstile />
             <button className="s-pill s-pill--solid w-full">Log in</button>
           </ActionForm>
         ) : (

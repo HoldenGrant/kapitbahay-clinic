@@ -16,8 +16,12 @@ export function ActionForm({ action, className = "space-y-4", children }: Props)
   const [tooBig, setTooBig] = useState(false);
   const form = useRef<HTMLFormElement>(null);
 
+  const first = useRef(state);
   useEffect(() => {
+    if (state === first.current) return;
     if (state.ok) form.current?.reset();
+    // Lets a Turnstile widget in this form get a fresh token: each one works only once.
+    form.current?.dispatchEvent(new CustomEvent("actionform:result"));
   }, [state]);
 
   function submit(event: React.FormEvent<HTMLFormElement>) {

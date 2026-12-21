@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { baseHeaders, buildCsp, PUBLIC_SOURCE } from "./src/lib/csp.mjs";
+import { baseHeaders, buildCsp, LOGIN_SOURCE, PUBLIC_SOURCE } from "./src/lib/csp.mjs";
 
 const isDev = process.env.NODE_ENV === "development";
 const isProduction = process.env.NODE_ENV === "production";
@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: baseHeaders({ isProduction }) },
       { source: PUBLIC_SOURCE, headers: [{ key: "Content-Security-Policy", value: buildCsp({ isDev }) }] },
+      // Login alone may load Cloudflare Turnstile. It is excluded from PUBLIC_SOURCE so it gets exactly one policy.
+      { source: LOGIN_SOURCE, headers: [{ key: "Content-Security-Policy", value: buildCsp({ isDev, turnstile: true }) }] },
     ];
   },
 };
