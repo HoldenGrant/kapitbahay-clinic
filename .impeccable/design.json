@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T09:37:56Z",
+  "title": "Design System: Kapitbahay Clinic",
+  "extensions": {
+    "colorMeta": {
+      "cebu-marigold": {
+        "role": "primary",
+        "displayName": "Cebu Marigold Orange",
+        "canonical": "#eb6424",
+        "tonalRamp": [
+          "#391f13",
+          "#752d0b",
+          "#a43f0f",
+          "#d25113",
+          "#ed743b",
+          "#f29c73",
+          "#f7c3ab",
+          "#f7ede8"
+        ]
+      },
+      "marigold-heading": {
+        "role": "primary",
+        "displayName": "Marigold Heading",
+        "canonical": "#c94a0c",
+        "tonalRamp": [
+          "#3b1f12",
+          "#782c07",
+          "#a83e0a",
+          "#d9500d",
+          "#f37335",
+          "#f69b6f",
+          "#fac3a8",
+          "#f8ede8"
+        ]
+      },
+      "marigold-text": {
+        "role": "primary",
+        "displayName": "Marigold Text",
+        "canonical": "#a8400c",
+        "tonalRamp": [
+          "#3a2012",
+          "#772d08",
+          "#a73f0c",
+          "#d6520f",
+          "#f17537",
+          "#f59c70",
+          "#f9c4a9",
+          "#f8ede8"
+        ]
+      },
+      "emergency-rust": {
+        "role": "neutral",
+        "displayName": "Emergency Rust",
+        "canonical": "#7a3715",
+        "tonalRamp": [
+          "#362116",
+          "#6d3113",
+          "#98451a",
+          "#c45822",
+          "#e07b48",
+          "#e9a17c",
+          "#f2c7b1",
+          "#f6eee9"
+        ]
+      },
+      "off-white": {
+        "role": "neutral",
+        "displayName": "Off-White Paper",
+        "canonical": "#f7f8f2",
+        "tonalRamp": [
+          "#2b2d1f",
+          "#4d532d",
+          "#6b743e",
+          "#8a9550",
+          "#a9b474",
+          "#c2c99c",
+          "#dadfc3",
+          "#f2f2ed"
+        ]
+      },
+      "sage": {
+        "role": "neutral",
+        "displayName": "Sage",
+        "canonical": "#e9eadb",
+        "tonalRamp": [
+          "#2b2c20",
+          "#4e512f",
+          "#6e7142",
+          "#8d9155",
+          "#acb078",
+          "#c4c79e",
+          "#dcddc5",
+          "#f2f2ed"
+        ]
+      },
+      "sage-deep": {
+        "role": "neutral",
+        "displayName": "Deep Sage",
+        "canonical": "#d0d3b4",
+        "tonalRamp": [
+          "#2b2c20",
+          "#4d502f",
+          "#6c7042",
+          "#8b9155",
+          "#aab078",
+          "#c3c69f",
+          "#dbddc5",
+          "#f2f2ed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Door Ink",
+        "canonical": "#2d261b",
+        "tonalRamp": [
+          "#2c2821",
+          "#504330",
+          "#705e43",
+          "#8f7956",
+          "#af9a79",
+          "#c6b79f",
+          "#ddd4c6",
+          "#f2f0ed"
+        ]
+      },
+      "ink-deep": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#1f1a12",
+        "tonalRamp": [
+          "#2c2820",
+          "#51442f",
+          "#715f42",
+          "#917a54",
+          "#b09a77",
+          "#c7b79e",
+          "#ddd4c5",
+          "#f2f0ed"
+        ]
+      },
+      "muted-olive": {
+        "role": "neutral",
+        "displayName": "Muted Olive",
+        "canonical": "#62573e",
+        "tonalRamp": [
+          "#2b2821",
+          "#4e4531",
+          "#6d6145",
+          "#8d7d59",
+          "#ac9d7c",
+          "#c4b9a1",
+          "#dbd5c7",
+          "#f2f1ee"
+        ]
+      },
+      "pill-outline": {
+        "role": "neutral",
+        "displayName": "Pill Outline Olive",
+        "canonical": "#8d8452",
+        "tonalRamp": [
+          "#2c2a20",
+          "#514b2f",
+          "#716a42",
+          "#918854",
+          "#b0a878",
+          "#c7c19e",
+          "#dddac5",
+          "#f2f1ed"
+        ]
+      },
+      "logo-forest": {
+        "role": "logo",
+        "displayName": "Logo Forest",
+        "canonical": "#333e26",
+        "tonalRamp": [
+          "#272c21",
+          "#414f30",
+          "#5b6f44",
+          "#758e57",
+          "#96ae7a",
+          "#b4c5a0",
+          "#d2dcc6",
+          "#f0f2ed"
+        ]
+      },
+      "logo-apricot": {
+        "role": "logo",
+        "displayName": "Logo Apricot",
+        "canonical": "#e9a15a",
+        "tonalRamp": [
+          "#382615",
+          "#703f0f",
+          "#9d5915",
+          "#ca721b",
+          "#e69342",
+          "#edb278",
+          "#f4d1ae",
+          "#f7f0e9"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel Cream",
+        "canonical": "#fcfdf8",
+        "tonalRamp": [
+          "#2f3517",
+          "#576327",
+          "#819532",
+          "#abc73d",
+          "#bccf72",
+          "#cedaa0",
+          "#e1e7ca",
+          "#f5f6ee"
+        ]
+      },
+      "bar-deep": {
+        "role": "neutral",
+        "displayName": "Night Olive",
+        "canonical": "#231d14",
+        "tonalRamp": [
+          "#2e281f",
+          "#544836",
+          "#7c684b",
+          "#a48960",
+          "#b7a58a",
+          "#cbc0af",
+          "#e0dad2",
+          "#f4f3f0"
+        ]
+      },
+      "bar-light": {
+        "role": "neutral",
+        "displayName": "Warm Olive",
+        "canonical": "#524935",
+        "tonalRamp": [
+          "#2c2820",
+          "#514939",
+          "#776b50",
+          "#9d8c67",
+          "#b3a78f",
+          "#c8c1b2",
+          "#dedbd3",
+          "#f4f3f1"
+        ]
+      },
+      "alert": {
+        "role": "neutral",
+        "displayName": "Alert Brick",
+        "canonical": "#9b2c10",
+        "tonalRamp": [
+          "#3c1910",
+          "#712a18",
+          "#ac381b",
+          "#e7461d",
+          "#e4785d",
+          "#e7a392",
+          "#eeccc3",
+          "#f8efec"
+        ]
+      },
+      "alert-wash": {
+        "role": "neutral",
+        "displayName": "Alert Wash",
+        "canonical": "#fbe9e2",
+        "tonalRamp": [
+          "#3b1d12",
+          "#6e331b",
+          "#a74620",
+          "#e05924",
+          "#e08562",
+          "#e4ab95",
+          "#edd0c5",
+          "#f8f0ed"
+        ]
+      },
+      "wait-wash": {
+        "role": "neutral",
+        "displayName": "Wait Wash",
+        "canonical": "#fbe2d0",
+        "tonalRamp": [
+          "#3d2310",
+          "#733d17",
+          "#af5718",
+          "#ea711a",
+          "#e7955a",
+          "#e9b691",
+          "#efd5c3",
+          "#f9f1ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page and hero headlines."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, FAQ and list titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs in Fraunces."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Sentence under a page title."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills, nav and form text in Inter."
+      },
+      "app-title": {
+        "displayName": "App title",
+        "purpose": "The h1 in the signed-in sage title band."
+      },
+      "app-body": {
+        "displayName": "App body",
+        "purpose": "All signed-in text at 16px or more in Inter."
+      },
+      "app-value": {
+        "displayName": "App value",
+        "purpose": "Record values in Fraunces inside fact lists."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Status words at 14px."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-soft",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Reveals, fill sweeps, collage and portrait scale."
+      },
+      {
+        "name": "ease-draw",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Brush circle draw-in."
+      },
+      {
+        "name": "pill-sweep",
+        "value": "0.4s",
+        "purpose": "Fill sweep duration on pills."
+      },
+      {
+        "name": "app-restraint",
+        "value": "0.2s to 0.4s",
+        "purpose": "Signed-in motion is limited to the pill fill sweep (0.4s), nav wash (0.2s), chevron turn (0.3s) and a 0.97 press; no scroll motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "app-facts",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Pill Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Primary action: orange fill, ink text, ink sweep on hover.",
+      "html": "<a href=\"#\" class=\"ds-pill ds-pill-solid\">Patient login <svg class=\"ds-arrow\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5l5 5-5 5\"/></svg></a>",
+      "css": ".ds-pill{--sweep:#2d261b;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.625rem;min-height:2.75rem;padding:.625rem 1.75rem;border:2px solid transparent;border-radius:9999px;font:600 .9375rem/1.2 Inter,'Segoe UI',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .3s,border-color .3s}.ds-pill::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--sweep);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,1,.36,1)}.ds-pill:hover::before,.ds-pill:focus-visible::before{transform:scaleX(1)}.ds-pill:focus-visible{outline:3px solid #2d261b;outline-offset:3px}.ds-arrow{width:0;margin-left:-.625rem;opacity:0;flex:none;transition:width .3s,margin .3s,opacity .3s}.ds-pill:hover .ds-arrow,.ds-pill:focus-visible .ds-arrow{width:1.125rem;margin-left:0;opacity:1}.ds-pill-solid{background:#eb6424;border-color:#eb6424;color:#2d261b}.ds-pill-solid:hover,.ds-pill-solid:focus-visible{color:#f7f8f2;border-color:#2d261b}"
+    },
+    {
+      "name": "Ghost Pill Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action: outlined in the current colour, ink sweep on hover.",
+      "html": "<a href=\"#\" class=\"ds-pill ds-pill-ghost\">Hours and address <svg class=\"ds-arrow\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5l5 5-5 5\"/></svg></a>",
+      "css": ".ds-pill{--sweep:#2d261b;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.625rem;min-height:2.75rem;padding:.625rem 1.75rem;border:2px solid transparent;border-radius:9999px;font:600 .9375rem/1.2 Inter,'Segoe UI',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .3s,border-color .3s}.ds-pill::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--sweep);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,1,.36,1)}.ds-pill:hover::before,.ds-pill:focus-visible::before{transform:scaleX(1)}.ds-pill:focus-visible{outline:3px solid #2d261b;outline-offset:3px}.ds-arrow{width:0;margin-left:-.625rem;opacity:0;flex:none;transition:width .3s,margin .3s,opacity .3s}.ds-pill:hover .ds-arrow,.ds-pill:focus-visible .ds-arrow{width:1.125rem;margin-left:0;opacity:1}.ds-pill-ghost{--sweep:#2d261b;border-color:currentColor;color:#2d261b}.ds-pill-ghost:hover,.ds-pill-ghost:focus-visible{color:#f7f8f2;border-color:#2d261b}"
+    },
+    {
+      "name": "Tab Pill",
+      "kind": "chip",
+      "refersTo": "tab-pill",
+      "description": "Visit-step tab with a round photo thumbnail; selected fills ink.",
+      "html": "<a href=\"#\" class=\"ds-tab\"><span class=\"ds-thumb\"></span>Before you come</a> <a href=\"#\" class=\"ds-tab ds-tab-on\"><span class=\"ds-thumb\"></span>At the desk</a>",
+      "css": ".ds-tab{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.4rem 1.1rem .4rem .4rem;border:2px solid #8d8452;border-radius:9999px;background:#fcfdf8;color:#2d261b;font:600 .9375rem Inter,Arial,sans-serif;text-decoration:none;transition:background-color .3s,color .3s}.ds-thumb{width:2.25rem;height:2.25rem;border-radius:9999px;background:#d0d3b4}.ds-tab:hover,.ds-tab-on{background:#2d261b;border-color:#2d261b;color:#f7f8f2}.ds-tab:focus-visible{outline:3px solid #2d261b;outline-offset:3px}"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Dark ink bar with uppercase pill links, drawn orange underline and a current-page pill.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nl ds-nl-on\">Home</a><a href=\"#\" class=\"ds-nl\">Services</a><a href=\"#\" class=\"ds-nl\">Doctors</a><a href=\"#\" class=\"ds-nl\">Patients</a></nav>",
+      "css": ".ds-nav{display:flex;gap:.125rem;padding:.6rem 1rem;background:#2d261b;border-radius:9999px}.ds-nl{position:relative;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.05rem;border-radius:9999px;color:#f7f8f2;font:600 .8125rem Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background-color .2s}.ds-nl::after{content:'';position:absolute;left:1.05rem;right:1.05rem;bottom:.45rem;height:2px;background:#eb6424;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.22,1,.36,1)}.ds-nl:hover,.ds-nl:focus-visible{background:rgba(247,248,242,.12)}.ds-nl:hover::after,.ds-nl:focus-visible::after{transform:scaleX(1)}.ds-nl-on{background:#f7f8f2;color:#2d261b}.ds-nl-on::after{display:none}.ds-nl:focus-visible{outline:3px solid #d0d3b4;outline-offset:3px}"
+    },
+    {
+      "name": "Arch Portrait",
+      "kind": "card",
+      "refersTo": "portrait-arch",
+      "description": "Sample doctor portrait in a doorway arch with its caption.",
+      "html": "<figure class=\"ds-fig\"><div class=\"ds-arch\"></div><figcaption>Sample photo</figcaption></figure>",
+      "css": ".ds-fig{width:12rem;margin:0;text-align:center;font:.875rem Inter,Arial,sans-serif;color:#62573e}.ds-arch{aspect-ratio:3/4;border-radius:999px 999px 1rem 1rem;background:#d0d3b4;transition:transform .6s cubic-bezier(.22,1,.36,1)}.ds-fig:hover .ds-arch{transform:scale(1.06)}.ds-fig figcaption{margin-top:.75rem}"
+    },
+    {
+      "name": "Ruled Service Row",
+      "kind": "custom",
+      "description": "Big typographic row between 1.5px ink rules; orange underline on hover.",
+      "html": "<ul class=\"ds-rows\"><li><a href=\"#\" class=\"ds-row\"><span class=\"ds-name\">Family consultation</span><svg class=\"ds-go\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5l5 5-5 5\"/></svg></a></li></ul>",
+      "css": ".ds-rows{list-style:none;margin:0;padding:0;width:28rem}.ds-rows li{border-top:1.5px solid #2d261b;border-bottom:1.5px solid #2d261b}.ds-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.5rem;color:#2d261b;text-decoration:none}.ds-name{font:600 2.25rem/1 'Bricolage Grotesque','Segoe UI',Arial,sans-serif;letter-spacing:-.03em}.ds-go{width:1.5rem;height:1.5rem}.ds-row:hover .ds-name,.ds-row:focus-visible .ds-name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-color:#eb6424}.ds-row:focus-visible{outline:3px solid #2d261b;outline-offset:3px}"
+    },
+    {
+      "name": "Orange Closing Band",
+      "kind": "custom",
+      "refersTo": "orange-band",
+      "description": "Large orange fill with off-white bold heading and ink lead; the one big use of the accent.",
+      "html": "<section class=\"ds-band\"><h2>New patient? Visit the front desk.</h2><p>We will set up your account.</p><a href=\"#\" class=\"ds-bp\">Hours and address <svg class=\"ds-arrow\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5l5 5-5 5\"/></svg></a></section>",
+      "css": ".ds-band{background:#eb6424;color:#2d261b;padding:3rem 2rem;border-radius:1.5rem;font-family:Fraunces,Georgia,serif}.ds-band h2{margin:0 0 .75rem;font:700 2.5rem/1.04 'Bricolage Grotesque','Segoe UI',Arial,sans-serif;letter-spacing:-.028em;color:#f7f8f2}.ds-band p{margin:0 0 1.5rem;font-size:1.1875rem}.ds-bp{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.625rem 1.75rem;border-radius:9999px;background:#2d261b;color:#f7f8f2;font:600 .9375rem Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background-color .3s,color .3s}.ds-bp svg{width:1.125rem;height:1.125rem}.ds-bp:hover,.ds-bp:focus-visible{background:#f7f8f2;color:#2d261b}.ds-bp:focus-visible{outline:3px solid #2d261b;outline-offset:3px}"
+    },
+    {
+      "name": "App Bar",
+      "kind": "nav",
+      "refersTo": "app-bar",
+      "description": "Signed-in dark olive bar: Logo on dark, user with role badge, quiet Sign out pill.",
+      "html": "<header class=\"ds-abar\"><span class=\"ds-alogo\"><svg viewBox=\"52 32 152 184\" width=\"24\" height=\"30\" aria-hidden=\"true\"><path d=\"M52 216V80a48 48 0 0 1 96 0v136z\" fill=\"#f7f8f2\"/><path d=\"M124 216V140a40 40 0 0 1 80 0v76z\" fill=\"#e9a15a\"/></svg>Kapitbahay Clinic</span><span class=\"ds-auser\">Maria Reyes <span class=\"ds-abadge\">patient</span> <a href=\"#\" class=\"ds-aquiet\">Sign out</a></span></header>",
+      "css": ".ds-abar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;padding:.625rem 1.5rem;background:linear-gradient(90deg,#231d14 0%,#2d261b 50%,#524935 100%);color:#f7f8f2;font:400 1rem/1.6 Inter,'Segoe UI',Arial,sans-serif}.ds-alogo{display:inline-flex;align-items:center;gap:.625rem;min-height:2.75rem;font:600 1.5rem/1 Fraunces,Georgia,serif}.ds-auser{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}.ds-abadge{display:inline-flex;border:1.5px solid #d0d3b4;border-radius:9999px;background:#d0d3b4;color:#2d261b;padding:.125rem .75rem;font:600 .875rem/1.5rem Inter,Arial,sans-serif;text-transform:capitalize}.ds-aquiet{display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1.5rem;border:2px solid rgba(247,248,242,.55);border-radius:9999px;color:#f7f8f2;font-weight:600;text-decoration:none;transition:background-color .3s,color .3s}.ds-aquiet:hover,.ds-aquiet:focus-visible{background:#f7f8f2;color:#2d261b}.ds-aquiet:focus-visible{outline:3px solid #d0d3b4;outline-offset:3px}"
+    },
+    {
+      "name": "App Nav Pill",
+      "kind": "nav",
+      "refersTo": "app-nav-link",
+      "description": "Signed-in nav links: 44px pills, off-white wash on hover, solid off-white current page.",
+      "html": "<nav class=\"ds-anav\" aria-label=\"Portal\"><a href=\"#\" class=\"ds-anl\" aria-current=\"page\">Profile</a><a href=\"#\" class=\"ds-anl\">Appointments</a><a href=\"#\" class=\"ds-anl\">Visits</a><a href=\"#\" class=\"ds-anl\">Bills</a></nav>",
+      "css": ".ds-anav{display:flex;flex-wrap:wrap;gap:.125rem .25rem;padding:.5rem 1.5rem .75rem;background:#2d261b}.ds-anl{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:9999px;color:#f7f8f2;font:600 1rem Inter,Arial,sans-serif;white-space:nowrap;text-decoration:none;transition:background-color .2s,color .2s}.ds-anl:hover,.ds-anl:focus-visible{background:rgba(247,248,242,.14)}.ds-anl[aria-current=page]{background:#f7f8f2;color:#2d261b}.ds-anl:focus-visible{outline:3px solid #d0d3b4;outline-offset:3px}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge-ok",
+      "description": "Pill with the status word always shown: ok, wait and quiet tones.",
+      "html": "<span class=\"ds-b\">approved</span> <span class=\"ds-b ds-b-wait\">pending</span> <span class=\"ds-b ds-b-quiet\">cancelled</span> <span class=\"ds-b ds-b-wait\">Unpaid</span>",
+      "css": ".ds-b{display:inline-flex;align-items:center;border:1.5px solid #d0d3b4;border-radius:9999px;background:#d0d3b4;color:#2d261b;padding:.125rem .75rem;font:600 .875rem/1.5rem Inter,'Segoe UI',Arial,sans-serif;text-transform:capitalize}.ds-b-wait{border-color:#a8400c;background:#fbe2d0}.ds-b-quiet{border-color:#8d8452;background:transparent}"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": "app-input",
+      "description": "Label over a 44px white input with a 1.5px olive outline; focus darkens the border and adds the ring.",
+      "html": "<label class=\"ds-field\">New password (12 characters or more)<input class=\"ds-input\" type=\"password\" placeholder=\"Type here\"></label><p class=\"ds-err\">Passwords do not match.</p>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:.375rem;width:20rem;font:600 1rem/1.6 Inter,'Segoe UI',Arial,sans-serif;color:#2d261b}.ds-input{min-height:2.75rem;width:100%;box-sizing:border-box;border:1.5px solid #8d8452;border-radius:.875rem;background:#fff;padding:.5rem 1rem;font:400 1rem Inter,Arial,sans-serif;color:#2d261b}.ds-input::placeholder{color:#62573e}.ds-input:focus-visible{border-color:#2d261b;outline:3px solid #2d261b;outline-offset:2px}.ds-err{width:20rem;box-sizing:border-box;margin:.75rem 0 0;border:1.5px solid #9b2c10;border-radius:.875rem;background:#fbe9e2;padding:.5rem 1rem;font:600 1rem Inter,Arial,sans-serif;color:#9b2c10}"
+    },
+    {
+      "name": "Signed-in Panel and Ruled List",
+      "kind": "card",
+      "refersTo": "app-panel",
+      "description": "One panel with 1px tan rules between rows; a row tints sage on hover.",
+      "html": "<ul class=\"ds-panel\"><li><h3>Dr. Santos</h3><p>Tuesday 14 January, 9:30 am <span class=\"ds-b\">approved</span></p></li><li><h3>Dr. Cruz</h3><p>Friday 24 January, 2:00 pm <span class=\"ds-b ds-b-wait\">pending</span></p></li></ul>",
+      "css": ".ds-panel{list-style:none;margin:0;padding:0;width:26rem;border:1px solid #d0d3b4;border-radius:1.25rem;background:#fcfdf8;color:#2d261b;font:400 1rem/1.6 Inter,'Segoe UI',Arial,sans-serif;overflow:hidden}.ds-panel li{padding:1rem 1.25rem}.ds-panel li+li{border-top:1px solid #d0d3b4}.ds-panel li:hover{background:#e9eadb}.ds-panel h3{margin:0;font:600 1.25rem/1.2 'Bricolage Grotesque','Segoe UI',Arial,sans-serif;letter-spacing:-.015em}.ds-panel p{margin:.25rem 0 0;color:#62573e}.ds-b{display:inline-flex;margin-left:.5rem;border:1.5px solid #d0d3b4;border-radius:9999px;background:#d0d3b4;color:#2d261b;padding:.125rem .75rem;font:600 .875rem/1.5rem Inter,Arial,sans-serif}.ds-b-wait{border-color:#a8400c;background:#fbe2d0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Open Door",
+    "overview": "The logo is two arched doors, and the site behaves like one: a first step across a threshold. Large close-up photos, a very big headline and round, friendly controls say \"come in\" before any copy is read. Arches echo the doors in photo frames and the footer, and every pill points forward with an arrow that slides in on hover.\n\nThe mood is warm, confident and plain-spoken. It speaks like a neighbour, not a hospital and not a software product. Surfaces are flat: sage panels on off-white, a dark ink band for the header and key sections, and one large field of orange for the closing invitation. There is no decoration for its own sake; photography, type scale and shape carry the personality.\n\nThe system runs in two modes. **Persuade** is the public site: photo-led, huge type, scroll motion, one big orange field. **Operate** is every signed-in screen: the same family turned down for work, so it is calmer and denser, with no photos and no scroll motion. What is shared: the olive-brown palette, off-white ground and sage tonal layers, orange as the only accent, Bricolage headings over Inter controls, full pills with a fill sweep, a 3px focus ring, the Two Doors mark and the arch. What Operate drops: photography, scroll reveals, the orange band, uppercase tracked labels and arrow slide-ins. Brand lives in the details, not in the scenery.",
+    "keyCharacteristics": [
+      "Full-bleed sections with a fluid side gutter; text keeps a readable measure.",
+      "Huge wide-grotesque headlines over full-colour photography (the pinned home scene starts grey with a sage tone and eases to full colour as you scroll).",
+      "Round, tactile controls: full pills, arches, round portraits.",
+      "Orange is rare and large; small text never sits on it in off-white.",
+      "Depth through tonal layers and thin rules, never shadows.",
+      "Motion is generous but optional; the page is complete without it.",
+      "Signed-in screens: a dark olive bar, a sage title band, one ruled panel per list, 44px controls, no photos."
+    ],
+    "rules": [
+      {
+        "name": "The Big Fill Rule",
+        "body": "Cebu Marigold Orange (#eb6424) is for large fills and graphics. Small text on orange is Door Ink; off-white on orange is allowed only for bold headings of 32px or more. Orange headings on light grounds use Marigold Heading, small orange text uses Marigold Text.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Accent Rule",
+        "body": "Orange is the only accent. No yellow, no maroon, no second hue. Status tints (Wait Wash, Alert Wash) are pale washes of the same warm family, always paired with a word.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Operate Rule",
+        "body": "On signed-in screens orange is a button fill and nothing larger: no orange bands, panels or brush circles, and no photographs or scroll motion. A signed-in screen has to stay legible on a front-desk monitor at the end of a long day.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plain Heading Rule",
+        "body": "Headings sit directly on their content with no label, kicker or number above them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sixteen Rule",
+        "body": "Signed-in body, labels, inputs and buttons are at least 16px; the only 14px text is a status badge. Amounts use tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Rule",
+        "body": "No box-shadows on any surface, public or signed-in, and never a hard offset shadow. If something must stand out, change its fill or add a rule.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Cebu Marigold Orange (#eb6424) only for large fills and graphics, with Door Ink text on it.",
+      "**Do** keep orange headings on light grounds at Marigold Heading (#c94a0c).",
+      "**Do** build controls as full pills at least 44px tall with a fill sweep and an arrow slide-in.",
+      "**Do** frame photos as arches or circles and keep them in full colour with no overlay (the pinned home scene starts grey with a sage tone and eases to full colour as you scroll, so every panel ends in colour).",
+      "**Do** create depth with tonal layers (sage on off-white, ink bands) and thin rules.",
+      "**Do** keep body and secondary text at 4.5:1 or better and show a visible 3px focus ring on every control.",
+      "**Do** write headings that open the content directly, in plain, neighbourly words.",
+      "**Do** build signed-in screens from the olive bar, sage title band, one ruled panel per list, and 44px pills; keep text at 16px or more and badges at 14px with a word.",
+      "**Do** keep the prescription print view plain black on white with no bar, fills or buttons.",
+      "**Do** use the Two Doors mark or the one profile arch as the only illustration on signed-in screens."
+    ],
+    "donts": [
+      "**Don't** place photographs, scroll reveals, orange bands or brush circles on signed-in screens.",
+      "**Don't** place a label, kicker or number above a heading.",
+      "**Don't** use box-shadows, and never a hard offset shadow.",
+      "**Don't** use a coloured border-left or border-right stripe as an accent.",
+      "**Don't** use gradient text.",
+      "**Don't** put a \"Stock photo\" tag on individual photos; the footer carries the disclosure.",
+      "**Don't** use booking wording; patients \"request a visit in the portal\" or visit the front desk.",
+      "**Don't** set off-white text smaller than 32px on orange, and don't use vivid orange for small text.",
+      "**Don't** convey status by colour alone; a badge always shows its word.",
+      "**Don't** use shadows or the dark-bar gradient behind anything but off-white text.",
+      "**Don't** reuse the logo's forest green or apricot as UI colours."
+    ]
+  }
+}
